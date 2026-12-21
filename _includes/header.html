@@ -9,7 +9,8 @@
 
     <h1>{{ site.title }}</h1>
     {% if site.pronunciation %}
-    <a class="pronunciation" href="{{ site.pronunciation }}">{{ site.pronunciation-label | default: "(how to pronounce)" }}</a>
+    {% capture pronunciation-default-name %}How to pronounce {{ site.title }}{% endcapture %}
+    <a class="pronunciation" href="{{ site.pronunciation }}" aria-label="{{ site.pronunciation-aria-label | default: pronunciation-default-name }}">{{ site.pronunciation-label | default: "(how to pronounce)" }}</a>
     {% endif %}
     <p class="tagline">{{ site.description }}</p>
 </div>

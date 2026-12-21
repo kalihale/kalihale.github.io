@@ -92,7 +92,8 @@ li {
     width: 65px;
     height: 65px;
 }
-li:hover {
+li:hover,
+li:focus-within {
     color: var(--ink);
     text-decoration: none;
     -webkit-transition: 500ms;
@@ -100,6 +101,17 @@ li:hover {
     transition: 500ms;
     text-decoration: none;
     background-color: var(--hover-bg);
+}
+/* The icon sits on the hover background, so it must switch to the hover ink
+   (dark ink on the light theme's dark hover circle is ~1.5:1). The desktop
+   label sits below the circle, on the page colour, so it keeps --ink.
+   Desktop only: on mobile the li has no hover background and the link
+   handles its own hover colours. */
+@media (min-width: 451px) {
+li:hover a,
+li:focus-within a {
+    color: var(--hover-ink);
+}
 }
 a {
     color: var(--ink);
@@ -153,6 +165,21 @@ ul.top-links li a {
     margin-bottom: 0px;       /* Add spacing between the icon and the text */
 }
 
+/* On desktop the visible label sits outside the link, below the icon. Stretch
+   the link's hit area over the whole container so clicking the label works too.
+   The container grows to fit the label; the li keeps its fixed size. */
+@media (min-width: 451px) {
+.top-link-container {
+    position: relative;
+    height: auto;
+}
+.top-link-container a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+}
+
 
 
 @media (max-width: 450px) {
@@ -173,7 +200,7 @@ li {
     font-size: calc(8px + 2vw);
 }
 li:hover {
-    background-color: none;
+    background-color: transparent;
     transition: none;
 }
 a {
@@ -194,7 +221,8 @@ a.pronunciation {
     padding: 0px;
     text-align: center;
 }
-a:hover {
+a:hover,
+a:focus-visible {
     -webkit-transition: 500ms;
     -moz-transition: 500ms;
     transition: 500ms;
@@ -204,7 +232,7 @@ a:hover {
 }
 .description {
     display: inline-block;
-    color: var(--ink);
+    color: inherit;
     font-family: "Fira Sans";
     margin-left: 40px;
     font-weight: normal;
@@ -225,7 +253,7 @@ ul.top-links li a {
 }
 .top-links-description-mobile {
     display: inline-block;
-    color: var(--ink);
+    color: inherit;
     font-family: "Fira Sans";
     font-weight: bold;
     margin-left: 40px;
