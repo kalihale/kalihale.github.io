@@ -22,5 +22,8 @@
   background-color: currentColor;
   -webkit-mask: url('/substack.svg') no-repeat center / contain;
   mask: url('/substack.svg') no-repeat center / contain;
+  /* Forced colours would repaint the background as Canvas and hide the icon;
+     currentColor is still forced to the system text colour. */
+  forced-color-adjust: none;
 }
 </style>
